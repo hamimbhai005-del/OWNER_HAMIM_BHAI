@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অ্যাডমিন প্যানেল — Giv-D-Glory</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b0f19 0%, #141b2d 100%);
+      color: #f3f6ff;
+      padding: 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(20, 28, 46, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .topbar h1 { font-size: 1.25rem; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav a {
+      color: #e5ecff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .panel {
+      background: rgba(20, 28, 46, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .panel h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    .panel p { font-size: 0.92rem; color: #b8c2dc; line-height: 1.55; margin-bottom: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 15, 25, 0.85);
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .out {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>অ্যাডমিন প্যানেল</h1>
+      <div class="nav">
+        <a href="/">হোম</a>
+        <a href="/login">লগইন</a>
+        <a href="/dashboard">ড্যাশবোর্ড</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>APK ডাউনলোড লিংক যাচাই</h2>
+      <p>আপনার Android অ্যাপের (.apk) ডাউনলোড লিংক নিচে বসিয়ে যাচাই বা কপি করতে পারবেন।</p>
+      <div class="row">
+        <input type="url" id="apkUrl" placeholder="https://example.com/app.apk" />
+        <button type="button" id="saveBtn">লিংক সেভ/কপি</button>
+      </div>
+      <div id="out" class="out"></div>
+    </div>
+  </div>
+
+  <script>
+    const apkInput = document.getElementById('apkUrl');
+    const saveBtn = document.getElementById('saveBtn');
+    const out = document.getElementById('out');
+    const saved = localStorage.getItem('giv_d_glory_apk_url') || '';
+    if (saved) apkInput.value = saved;
+
+    saveBtn.addEventListener('click', () => {
+      const val = apkInput.value.trim();
+      if (!val) {
+        out.textContent = 'আগে একটি বৈধ APK ডাউনলোড লিংক লিখুন।';
+        return;
+      }
+      localStorage.setItem('giv_d_glory_apk_url', val);
+      out.textContent = 'সেভ করা লিংক: ' + val;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
