@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ড্যাশবোর্ড — Giv-D-Glory</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b0f19 0%, #141b2d 100%);
+      color: #f3f6ff;
+      padding: 20px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(20, 28, 46, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .topbar h1 { font-size: 1.25rem; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav a {
+      color: #e5ecff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav a.dl { background: #16a34a; color: #ffffff; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: rgba(20, 28, 46, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: #b8c2dc; line-height: 1.5; }
+    .status {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>ড্যাশবোর্ড</h1>
+      <div class="nav">
+        <a href="/">হোম</a>
+        <a href="/login">লগইন</a>
+        <a href="/admin">অ্যাডমিন</a>
+        <!-- আপনার APK ফাইলের আসল ডাউনলোড লিংক নিচের href-এ বসাবেন -->
+        <a href="YOUR_APK_DOWNLOAD_LINK_HERE" class="dl" download>অ্যাপ ডাউনলোড (.apk)</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>সার্ভার ও প্যানেল</h2>
+        <p>ওয়েব ড্যাশবোর্ড ও ব্যাকএন্ড সার্ভিসের স্ট্যাটাস এখান থেকে পর্যবেক্ষণ করা যাবে।</p>
+        <span class="status">Ready</span>
+      </div>
+      <div class="card">
+        <h2>Android অ্যাপ (.apk)</h2>
+        <p>উপরের "অ্যাপ ডাউনলোড (.apk)" বাটনে আপনার আসল APK ডাউনলোড লিংক বসিয়ে দিন।</p>
+        <span class="status">Download Ready</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>দ্রুত নির্দেশিকা</h2>
+      <p>প্রয়োজন অনুযায়ী <code id="originText">এই সাইট</code> থেকে ইউজাররা সরাসরি অ্যাপ ডাউনলোড ও প্যানেল অ্যাক্সেস করতে পারবেন।</p>
+    </div>
+  </div>
+
+  <script>
+    const el = document.getElementById('originText');
+    if (el && window.location.origin && window.location.origin !== 'null') {
+      el.textContent = window.location.origin;
+    }
+  </script>
+</body>
+</html>
