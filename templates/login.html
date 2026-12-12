@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লগইন — Giv-D-Glory</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b0f19 0%, #141b2d 100%);
+      color: #f3f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(20, 28, 46, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; text-align: center; }
+    .sub { font-size: 0.9rem; color: #b8c2dc; text-align: center; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: #d6def5; }
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 15, 25, 0.85);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: #3b82f6; }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+    }
+    .links a { color: #93c5fd; text-decoration: none; }
+    .msg {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #fca5a5;
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>অ্যাকাউন্ট লগইন</h1>
+    <p class="sub">আপনার ইউজারনেম বা পাসওয়ার্ড/কি দিয়ে প্রবেশ করুন</p>
+
+    <form id="loginForm" action="/login" method="POST">
+      <div class="field">
+        <label for="username">ইউজারনেম বা আইডি</label>
+        <input type="text" id="username" name="username" placeholder="ইউজারনেম লিখুন" required />
+      </div>
+      <div class="field">
+        <label for="password">পাসওয়ার্ড / অ্যাক্সেস কি</label>
+        <input type="password" id="password" name="password" placeholder="পাসওয়ার্ড লিখুন" required />
+      </div>
+      <button type="submit" class="btn">লগইন করুন</button>
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <div class="links">
+      <a href="/">← হোম পেজ</a>
+      <a href="/dashboard">ড্যাশবোর্ড →</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      const action = form.getAttribute('action') || '/login';
+      if (window.location.protocol === 'file:') {
+        e.preventDefault();
+        msg.textContent = 'সার্ভার চালু হলে এই ফর্মটি কাজ করবে।';
+        return;
+      }
+      try {
+        e.preventDefault();
+        const formData = new URLSearchParams(new FormData(form));
+        const res = await fetch(action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString(),
+          credentials: 'include'
+        });
+        if (res.redirected) {
+          window.location.href = res.url;
+          return;
+        }
+        const data = await res.json().catch(() => null);
+        if (res.ok && (!data || data.success !== false)) {
+          window.location.href = (data && data.redirect) || '/dashboard';
+        } else {
+          msg.textContent = (data && (data.message || data.error)) || 'লগইন তথ্য সঠিক নয়।';
+        }
+      } catch (_) {
+        form.submit();
+      }
+    });
+  </script>
+</body>
+</html>
